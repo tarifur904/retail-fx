@@ -2,6 +2,8 @@
 
 **By [Tarifur Rahman](https://www.linkedin.com/in/tarifur/).** A year of online retail orders, cleaned in Python, converted from pounds to euros with daily ECB exchange rates, and turned into an interactive dashboard a business user can explore without writing code.
 
+**[Open the live dashboard →](https://tarifur-retail-fx.streamlit.app/)**
+
 | | |
 |---|---|
 | **Data** | [UCI Online Retail](https://archive.ics.uci.edu/dataset/352/online+retail) (541,909 order lines, Dec 2010 to Dec 2011) and [ECB daily euro reference rates](https://www.ecb.europa.eu/stats/policy_and_exchange_rates/euro_reference_exchange_rates/html/index.en.html) |
