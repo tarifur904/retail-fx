@@ -59,8 +59,8 @@ else:
     if first_month.notna().any():
         ui.takeaways([
             f"Usually only {first_month.min():.0%} to {first_month.max():.0%} of new customers order again the next month.",
-            "The top row (December 2010) looks much more loyal because it includes long-standing customers who simply appear first in this data.",
-            "Getting a second order soon after the first is the biggest lever: every extra point compounds across all later months.",
+            "The top row (December 2010) looks more loyal than the rest because many of those customers were already buying before this data starts.",
+            "Getting a second order soon after the first matters most, because each extra point carries through every later month.",
         ])
 
 # --- segments -------------------------------------------------------------------
@@ -93,7 +93,7 @@ if "Champions" in seg.index and "At risk" in seg.index:
     ui.takeaways([
         f"**Champions** are {seg.loc['Champions', 'share_customers']:.0%} of customers but bring **{seg.loc['Champions', 'share_revenue']:.0%}** of revenue.",
         f"**At risk** customers ({int(seg.loc['At risk', 'customers']):,}) used to buy often and still represent "
-        f"{seg.loc['At risk', 'share_revenue']:.0%} of revenue: the cheapest revenue to win back.",
+        f"{seg.loc['At risk', 'share_revenue']:.0%} of revenue. They already know the shop, so they cost less to win back than new customers.",
     ])
 
 st.markdown("##### Customers in a segment")

@@ -16,7 +16,7 @@ ui.need_rows(c.df)
 if c.sym == "£":
     st.info("This page is about converting pounds to euros, so it always shows euros, whatever the currency filter says.")
 
-with st.expander("ⓘ How the comparison works, in plain words"):
+with st.expander("How the comparison works"):
     st.markdown(
         """
 Imagine converting every month's pounds to euros at **the same exchange rate**. Then the only thing that can change
@@ -68,9 +68,9 @@ growth_actual = cc["revenue_eur"].iloc[-1] / cc["revenue_eur"].iloc[0] - 1 if le
 growth_fixed = cc["at_fixed_rate"].iloc[-1] / cc["at_fixed_rate"].iloc[0] - 1 if len(cc) > 1 else None
 ui.takeaways([
     f"At most **{biggest:.1%}** of any month's euro revenue came from the exchange rate. "
-    + ("The rest is the business selling more or less." if biggest < 0.05 else "That is a meaningful share: currency moves mattered here."),
+    + ("The rest is the business selling more or less." if biggest < 0.05 else "That is a big enough share that currency moves mattered here."),
     f"From the first to the last month, revenue changed **{growth_actual:+.0%}** in real euros and **{growth_fixed:+.0%}** at a fixed rate, "
-    "so the growth is " + ("**real, not currency**." if abs(growth_actual - growth_fixed) < 0.1 else "**partly currency**.")
+    + ("so the growth comes from sales." if abs(growth_actual - growth_fixed) < 0.1 else "so part of the growth comes from the exchange rate.")
     if growth_actual is not None else "",
 ])
 

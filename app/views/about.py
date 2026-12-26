@@ -55,7 +55,7 @@ with glossary:
         "Champions": "Customers who bought recently and often.",
         "At risk": "Customers who used to buy often but have stopped recently.",
         "Exchange rate (pounds per €1)": "How many pounds one euro was worth that day. A lower number means a stronger pound.",
-        "Fixed (constant) exchange rate": "Converting every month at the same rate, so changes reflect sales, not currency moves.",
+        "Fixed (constant) exchange rate": "Converting every month at the same rate, so the exchange rate can't move the numbers.",
         "Currency effect": "The part of a change in euro revenue caused by the exchange rate rather than by selling more or less.",
         "Largest account's share": "How much of a country's revenue comes from its single biggest customer.",
         "80/20 (Pareto)": "The common pattern where a small share of products or customers brings most of the revenue.",

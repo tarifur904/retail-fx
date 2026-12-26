@@ -13,7 +13,7 @@ SEGMENT_RULES = [
     ("Loyal", "Buy regularly, a little less recently or often than Champions.", "Upsell and cross-sell related products."),
     ("New or promising", "Bought recently but only once or twice so far.", "Follow up quickly to turn a first order into a habit."),
     ("At risk", "Used to buy often but have not ordered for a while.", "Win them back with a personal offer before they leave."),
-    ("Hibernating", "Bought rarely and not recently.", "Low-cost reactivation emails; do not over-invest."),
+    ("Hibernating", "Bought rarely and not recently.", "Send low cost reactivation emails and keep spend small."),
     ("Needs attention", "Middle of the pack on recency and frequency.", "Nudge with relevant offers to move them up."),
 ]
 SEGMENT_ORDER = [s[0] for s in SEGMENT_RULES]
