@@ -2,15 +2,14 @@
 from __future__ import annotations
 
 import math
-import re
 
 import streamlit as st
 
 
 def money(value: float, sym: str, decimals: int | None = None) -> str:
-    """€1.23M, €456k, €78 — short and readable."""
+    """Short money labels such as €1.23M, €456k or €78."""
     if value is None or (isinstance(value, float) and math.isnan(value)):
-        return "–"
+        return "n/a"
     sign = "−" if value < 0 else ""
     v = abs(value)
     if v >= 1e6:
@@ -26,7 +25,7 @@ def number(value: float) -> str:
 
 def pct(value: float, decimals: int = 0) -> str:
     if value is None or (isinstance(value, float) and math.isnan(value)):
-        return "–"
+        return "n/a"
     return f"{value:.{decimals}%}"
 
 
@@ -35,18 +34,13 @@ def page_header(title: str, intro: str) -> None:
     st.markdown(f"<p class='lede'>{intro}</p>", unsafe_allow_html=True)
 
 
-def _bold(text: str) -> str:
-    """Turn **markdown bold** into <b> tags, since markdown is not rendered inside raw HTML."""
-    return re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", text)
-
-
 def takeaways(lines: list[str], title: str = "What this means") -> None:
     """Plain-language summary of the current view. Lines update with the filters."""
     lines = [l for l in lines if l]
     if not lines:
         return
-    body = "".join(f"<li>{_bold(l)}</li>" for l in lines)
-    st.markdown(f"<div class='takeaway'><div class='takeaway-title'>💡 {title}</div><ul>{body}</ul></div>",
+    body = "".join(f"<li>{l.replace('**', '')}</li>" for l in lines)
+    st.markdown(f"<div class='takeaway'><div class='takeaway-title'>{title}</div><ul>{body}</ul></div>",
                 unsafe_allow_html=True)
 
 
@@ -55,8 +49,8 @@ def explain(text: str) -> None:
     st.caption(f"ⓘ {text}")
 
 
-def tech(md: str, title: str = "For technical reviewers: how this is calculated") -> None:
-    with st.expander(f"🔧 {title}"):
+def tech(md: str, title: str = "How this is calculated") -> None:
+    with st.expander(title):
         st.markdown(md)
 
 

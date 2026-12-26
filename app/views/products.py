@@ -36,7 +36,7 @@ fig = go.Figure(go.Scatter(x=p["item_share"], y=p["cum_share"], mode="lines", li
                            hovertemplate="Top %{x:.0%} of products<br>= %{y:.0%} of revenue<extra></extra>"))
 fig.add_shape(type="line", x0=0, x1=share80, y0=0.8, y1=0.8, line=dict(color=charts.GOLD, dash="dash"))
 fig.add_shape(type="line", x0=share80, x1=share80, y0=0, y1=0.8, line=dict(color=charts.GOLD, dash="dash"))
-fig.add_annotation(x=share80, y=0.8, text=f"{share80:.0%} of products → 80% of revenue", showarrow=True, ax=90, ay=40)
+fig.add_annotation(x=share80, y=0.8, text=f"{share80:.0%} of products make 80% of revenue", showarrow=True, ax=90, ay=40)
 fig.update_xaxes(tickformat=".0%", title="Share of products (best sellers first)")
 fig.update_yaxes(tickformat=".0%", title="Share of revenue")
 st.plotly_chart(charts.style(fig, 360, legend=False), config=charts.CONFIG, width="stretch")

@@ -58,7 +58,7 @@ else:
     first_month = ret.iloc[:, 0].iloc[1:] if len(ret) > 1 else ret.iloc[:, 0]
     if first_month.notna().any():
         ui.takeaways([
-            f"Typically only **{first_month.min():.0%}–{first_month.max():.0%}** of new customers order again the next month.",
+            f"Usually only {first_month.min():.0%} to {first_month.max():.0%} of new customers order again the next month.",
             "The top row (December 2010) looks much more loyal because it includes long-standing customers who simply appear first in this data.",
             "Getting a second order soon after the first is the biggest lever: every extra point compounds across all later months.",
         ])
@@ -113,7 +113,7 @@ ui.tech(
     """
 - **First order month** = each customer's earliest invoice in the full dataset (the data starts 1 Dec 2010, so earlier history is unknown).
 - **Retention** = customers with an order in month *first + N* ÷ customers whose first order was in that month.
-- **Segments (RFM)**: recency (days since last order before 1 Dec 2011), frequency (distinct invoices) and monetary value, each scored 1–5 by quintile on the full year (ranked first to break ties).
+- **Segments (RFM)**: recency (days since last order before 1 Dec 2011), frequency (distinct invoices) and monetary value, each scored 1 to 5 by quintile on the full year (ranked first to break ties).
   Champions R≥4 & F≥4 · Loyal R≥3 & F≥3 · New or promising R≥4 & F≤2 · At risk R≤2 & F≥3 · Hibernating R≤2 & F≤2 · otherwise Needs attention.
 - Segments are fixed per customer, so filters change who is *shown*, never which segment someone is in.
 """

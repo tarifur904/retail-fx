@@ -11,16 +11,16 @@ ui.page_header(
     "Use the filters in the sidebar (tap » on a phone) to focus on a period, region, country or customer group.",
 )
 
-with st.expander("👋 New here? How to use this dashboard", expanded=False):
+with st.expander("How to use this dashboard", expanded=False):
     st.markdown(
         """
-1. **Pick what you want to look at** in the sidebar (on a phone, tap **»** at the top left): months, region, countries or customer group. Every page updates.
-2. **Read the tiles and charts.** Hover over any chart for exact values. The 💡 boxes explain what the current view means in plain words.
-3. **Go deeper** with the pages on the left: *Revenue & currency*, *Markets*, *Customers*, *Products*.
-   On **Explore** you can build your own chart and download the numbers.
+1. Pick what to look at in the sidebar (on a phone, tap » at the top left): months, region, countries or customer group. Every page updates.
+2. Hover over any chart for exact values. The "What this means" boxes sum up the current view.
+3. The pages on the left go deeper: Revenue & currency, Markets, Customers and Products.
+   On Explore you can build your own chart and download the numbers.
 
-Unfamiliar term? Hover the ⓘ next to it, or open **About the data & glossary**.
-Technical detail lives in the 🔧 boxes at the bottom of each page.
+For an unfamiliar term, hover the ⓘ next to it or open About the data & glossary.
+Each page ends with a "How this is calculated" box for the technical detail.
 """
     )
 
@@ -123,13 +123,13 @@ by_day = c.df.groupby("weekday")[c.col].sum()
 missing = [d for d in metrics.WEEKDAYS if d not in by_day.index]
 peak_hour = c.df.groupby("hour")[c.col].sum().idxmax()
 ui.takeaways([
-    f"Busiest day: **{by_day.idxmax()}**. Busiest hour: **{peak_hour}:00–{peak_hour + 1}:00**.",
+    f"{by_day.idxmax()} is the busiest day, and {peak_hour}:00 to {peak_hour + 1}:00 the busiest hour.",
     f"No orders at all on **{', '.join(missing)}**: customers order like businesses, during the working week." if missing else "",
 ], title="Ordering pattern")
 
 ui.tech(
     """
-- **Source:** `data/sales_clean.parquet`, one row per invoice line (371,414 rows), already cleaned.
+- Source: `data/sales_clean.parquet`, one row per invoice line (371,414 rows), already cleaned.
 - **Revenue** = `sum(Quantity × UnitPrice)` per line, in pounds (`sales_gbp`) or converted at the ECB rate for that day (`sales_eur = sales_gbp / gbp_per_eur`).
 - **Orders** = distinct `InvoiceNo`. **Customers** = distinct `CustomerID`. **Average order value** = revenue / orders.
 - **Change** compares the selected months with the same number of months immediately before, under the same filters.

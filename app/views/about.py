@@ -6,14 +6,14 @@ from lib.data import raw_file_bytes
 c = filters.ctx()
 ui.page_header("About the data & glossary", "Where the numbers come from, what every term means, and the technical detail behind the dashboard.")
 
-about, glossary, dictionary, technical = st.tabs(["About the data", "Glossary", "Data dictionary", "For technical reviewers"])
+about, glossary, dictionary, technical = st.tabs(["About the data", "Glossary", "Data dictionary", "How it works"])
 
 with about:
     st.markdown(
         f"""
 #### In short
-This dashboard covers **{len(c.full):,} product sales lines** from a UK-based online shop selling giftware, mostly to other
-businesses, between **December 2010 and November 2011**. Prices are in pounds; euro values use the European Central Bank's
+This dashboard covers {len(c.full):,} product sales lines from a UK-based online shop selling giftware, mostly to other
+businesses, between December 2010 and November 2011. Prices are in pounds; euro values use the European Central Bank's
 exchange rate for each day.
 
 #### What is included
@@ -30,16 +30,16 @@ exchange rate for each day.
 | Postage, fees and manual adjustments | Not products |
 | December 2011 | Only nine days of data |
 
-Because unidentified customers are excluded, totals here **understate the whole business**.
+Because unidentified customers are excluded, totals here understate the whole business.
 
 #### Sources
 - Sales: *Online Retail* dataset, UCI Machine Learning Repository (Chen, 2015), licensed CC BY 4.0.
 - Exchange rates: European Central Bank euro reference rates.
 """
     )
-    st.download_button("⬇️ Download the full cleaned dataset (Parquet, 4 MB)", raw_file_bytes(), file_name="sales_clean.parquet",
+    st.download_button("Download the full cleaned dataset (Parquet, 4 MB)", raw_file_bytes(), file_name="sales_clean.parquet",
                        mime="application/octet-stream",
-                       help="Opens in Python (pandas), R, DuckDB or Power BI. Every row is one product line on an invoice.")
+                       help="Opens in Python (pandas), R, DuckDB or Power BI. Every row is one product line on an invoice.", icon=":material/download:")
 
 with glossary:
     terms = {
@@ -61,7 +61,7 @@ with glossary:
         "80/20 (Pareto)": "The common pattern where a small share of products or customers brings most of the revenue.",
     }
     for term, meaning in terms.items():
-        st.markdown(f"**{term}** — {meaning}")
+        st.markdown(f"**{term}**  \n{meaning}")
 
 with dictionary:
     st.markdown("One row per product line on an invoice.")
@@ -89,19 +89,19 @@ with technical:
     st.markdown(
         """
 #### Architecture
-- **Input:** one file, `data/sales_clean.parquet` (371,414 rows × 12 columns). The dashboard does no cleaning itself.
-- **App:** Streamlit multipage app (`streamlit_app.py` + `pages/`), charts in Plotly.
-- **Logic:** `lib/metrics.py` (all business metrics), `lib/filters.py` (sidebar and shareable URLs), `lib/data.py` (loading and derived columns).
-- **Performance:** the file is read once and cached; filtering is in-memory pandas, so changes apply instantly.
+- Input: one file, `data/sales_clean.parquet` (371,414 rows × 12 columns). The dashboard does no cleaning itself.
+- App: Streamlit multipage app (`streamlit_app.py` + `pages/`), charts in Plotly.
+- Logic: `lib/metrics.py` (all business metrics), `lib/filters.py` (sidebar and shareable URLs), `lib/data.py` (loading and derived columns).
+- Performance: the file is read once and cached; filtering is in-memory pandas, so changes apply instantly.
 
 #### Methodology notes
-- **Euro conversion:** ECB reference rate for the invoice date, last published rate carried forward over weekends and holidays.
+- Euro conversion: ECB reference rate for the invoice date, last published rate carried forward over weekends and holidays.
 - **Segments and first-order month** are computed once on the full dataset, so filters never reclassify a customer.
-- **Period comparison:** KPI changes compare the selected months with the same number of months immediately before, under the same filters.
-- **Known limitations:** one year only (seasonality and growth can't be separated); customers active before December 2010 look "new" in the first months; reference rates are a proxy for the rates the company actually received.
+- Period comparison: KPI changes compare the selected months with the same number of months immediately before, under the same filters.
+- Known limitations: one year only (seasonality and growth can't be separated); customers active before December 2010 look "new" in the first months; reference rates are a proxy for the rates the company actually received.
 
 #### Data quality checks behind the input file
 No duplicate lines · every line has a customer, a positive quantity and price · no cancellation or adjustment invoices ·
-no postage or fee codes · every line has an exchange rate · dates within Dec 2010 – Nov 2011.
+no postage or fee codes · every line has an exchange rate · dates from December 2010 to November 2011.
 """
     )

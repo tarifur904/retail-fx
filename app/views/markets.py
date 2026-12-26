@@ -43,7 +43,7 @@ if not abroad.empty:
     lines.append(f"The largest market abroad is **{abroad.index[0]}** ({ui.money(abroad['revenue'].iloc[0], c.sym)}, {int(abroad['customers'].iloc[0])} customers).")
 if not concentrated.empty:
     names = ", ".join(f"{n} ({r:.0%})" for n, r in concentrated["largest_account_share"].head(4).items())
-    lines.append(f"⚠️ In some markets a single customer is at least half of all revenue (largest account's share): **{names}**. "
+    lines.append(f"In some markets a single customer is at least half of all revenue (largest account's share): **{names}**. "
                  "Losing that one account would remove most of the market.")
 ui.takeaways(lines)
 
@@ -97,7 +97,7 @@ with right:
 
 ui.tech(
     """
-- Grouped by `Country` (cleaned labels: EIRE → Ireland, RSA → South Africa; placeholder values → Unknown).
+- Grouped by `Country` (EIRE renamed Ireland, RSA South Africa, and placeholder values Unknown).
 - **Largest account's share** = max over customers of `sum(revenue)` within the country ÷ country revenue.
 - Map: Plotly choropleth on ISO-3 codes; Channel Islands is drawn as Jersey.
 """

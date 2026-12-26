@@ -12,7 +12,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))  # so `lib` imports wor
 from lib import filters, ui  # noqa: E402
 from lib.data import load_sales
 
-st.set_page_config(page_title="Retail Sales Dashboard", page_icon="📊", layout="wide",
+st.set_page_config(page_title="Retail Sales Dashboard", page_icon=":material/bar_chart:", layout="wide",
                    initial_sidebar_state="auto")
 ui.inject_css()
 

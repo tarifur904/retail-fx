@@ -8,8 +8,8 @@ ui.page_header("Explore", "Build your own view: choose what to measure, how to b
                "Then download the numbers for your own analysis.")
 ui.need_rows(c.df)
 
-st.markdown("**Ideas to try:** *Revenue by Weekday, split by Region* · *Customers by Month, split by Customer segment* · "
-            "*Average order value by Country* (as a table)")
+st.markdown("Some to try: Revenue by Weekday split by Region, Customers by Month split by Customer segment, "
+            "or Average order value by Country as a table.")
 
 MEASURES = {
     "Revenue": lambda g: g[c.col].sum(),
@@ -79,15 +79,15 @@ st.dataframe(show.rename(columns={by: by_label, **({split: split_label} if split
              column_config={measure: st.column_config.NumberColumn(format=(f"{c.sym}%,.0f" if is_money else "%,.0f"))})
 
 d1, d2 = st.columns(2)
-d1.download_button("⬇️ Download this table (CSV)", show.to_csv(index=False).encode(), file_name="retail_explore.csv",
-                   mime="text/csv", width="stretch", help="The exact numbers above, for Excel or Google Sheets.")
+d1.download_button("Download this table (CSV)", show.to_csv(index=False).encode(), file_name="retail_explore.csv",
+                   mime="text/csv", width="stretch", help="The exact numbers above, for Excel or Google Sheets.", icon=":material/download:")
 LIMIT = 150_000
 if len(c.df) <= LIMIT:
     cols_out = ["InvoiceNo", "InvoiceDate", "StockCode", "product", "Quantity", "UnitPrice", "CustomerID", "Country",
                 "segment", "sales_gbp", "gbp_per_eur", "sales_eur"]
-    d2.download_button(f"⬇️ Download the {len(c.df):,} filtered sales lines (CSV)", c.df[cols_out].to_csv(index=False).encode(),
+    d2.download_button(f"Download the {len(c.df):,} filtered sales lines (CSV)", c.df[cols_out].to_csv(index=False).encode(),
                        file_name="retail_sales_filtered.csv", mime="text/csv", width="stretch",
-                       help="Every invoice line matching the sidebar filters.")
+                       help="Every invoice line matching the sidebar filters.", icon=":material/download:")
 else:
     d2.info(f"To download individual sales lines, narrow the filters to {LIMIT:,} lines or fewer "
             f"(currently {len(c.df):,}). The full dataset is on the *About the data* page.")

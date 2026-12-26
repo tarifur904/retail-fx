@@ -159,7 +159,7 @@ def sidebar(full: pd.DataFrame) -> Ctx:
         prev = _filter(full, prev_months, region, s["countries"], s["segments"])
         compare_label = f"vs previous {n} month{'s' if n > 1 else ''}"
 
-    period = labels[i0] if n == 1 else f"{labels[i0]} – {labels[i1]}"
+    period = labels[i0] if n == 1 else f"{labels[i0]} to {labels[i1]}"
     parts = [period,
              "all regions" if region == "All" else region,
              ", ".join(s["countries"]) if s["countries"] else "all countries",
@@ -168,7 +168,7 @@ def sidebar(full: pd.DataFrame) -> Ctx:
     summary = " · ".join(parts)
     sb.markdown(f"<div class='filter-summary'><b>Showing:</b> {summary}<br>"
                 f"{len(df):,} of {len(full):,} sales lines</div>", unsafe_allow_html=True)
-    sb.caption("🔗 The page address updates with your filters, so you can copy it to share this exact view.")
+    sb.caption("The page address updates with your filters, so you can copy it to share this exact view.")
     _to_url(labels)
 
     col, sym = ("sales_eur", "€") if currency.startswith("€") else ("sales_gbp", "£")
